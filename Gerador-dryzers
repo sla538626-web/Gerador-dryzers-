@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador Dryzers</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: black;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.container {
+    background: #0a0a0a;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px cyan;
+    width: 320px;
+    text-align: center;
+}
+
+h1 {
+    color: cyan;
+    margin-bottom: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background: #111;
+    border: 1px solid cyan;
+    color: cyan;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: none;
+    box-shadow: 0 0 10px cyan;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, cyan, blue);
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    color: black;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+.resultado {
+    margin-top: 15px;
+    background: #111;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>Gerador Dryzers</h1>
+
+    <input type="number" id="dpi" placeholder="Digite seu DPI (350 - 1440)" min="350" max="1440">
+
+    <button onclick="gerar()">GERAR</button>
+
+    <div class="resultado" id="res">
+        Aguardando...
+    </div>
+</div>
+
+<script>
+function gerar() {
+    const input = document.getElementById("dpi");
+    const res = document.getElementById("res");
+    const dpi = parseInt(input.value);
+
+    if (!input.value) {
+        res.innerHTML = "⚠️ Digite um valor de DPI!";
+        return;
+    }
+
+    if (isNaN(dpi) || dpi < 350 || dpi > 1440) {
+        res.innerHTML = "❌ DPI inválido! Use entre 350 e 1440.";
+        return;
+    }
+
+    function rand(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    let geral;
+
+    if (dpi <= 570) {
+        geral = rand(175, 200);
+    } else if (dpi <= 780) {
+        geral = rand(155, 180);
+    } else if (dpi <= 1000) {
+        geral = rand(140, 155);
+    } else {
+        geral = rand(100, 140);
+    }
+
+    const red = rand(100, 200);
+    const x2 = rand(90, 180);
+    const x4 = rand(80, 170);
+    const awm = rand(50, 150);
+    const free = rand(100, 200);
+
+    res.innerHTML = `
+        🎯 <b>Geral:</b> ${geral}<br>
+        🔴 <b>Red Dot:</b> ${red}<br>
+        🔎 <b>2x:</b> ${x2}<br>
+        🔭 <b>4x:</b> ${x4}<br>
+        🎯 <b>AWM:</b> ${awm}<br>
+        👀 <b>Olhadinha:</b> ${free}
+    `;
+}
+</script>
+
+</body>
+</html>
